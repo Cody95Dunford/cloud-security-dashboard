@@ -1,3 +1,4 @@
+
 name: Cloud Security Dashboard Build Pipeline
 
 'on':
@@ -63,4 +64,3 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/cloud-security-dashboard:latest
-            ${{ secrets.DOCKERHUB_USERNAME }}/cloud-security-dashboard:${{ github.sha }}
