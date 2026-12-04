@@ -8,13 +8,44 @@ This project demonstrates application development, automated testing, containeri
 
 The Cloud Security Dashboard is a web application designed to provide a foundation for managing cybersecurity findings.
 
-The project was developed to demonstrate how an application can be built, tested, containerized, and deployed to AWS using automated DevOps practices.
+The project demonstrates how an application can be built, tested, containerized, and deployed to AWS using automated DevOps practices.
 
 ### Live Deployment
 
 **Dashboard:** http://44.214.142.12
 
 *Note: This deployment uses an automatically assigned EC2 public IP address, which may change.*
+
+## Application Functionality
+
+The application uses **FastAPI** to provide a backend API for managing cybersecurity findings. It is organized into several components that work together to process requests, validate information, and interact with the database.
+
+### How the Application Works
+
+1. **Request Handling:** A user or API client sends an HTTP request to the FastAPI application.
+2. **Data Validation:** Pydantic schemas validate incoming information to ensure it follows the application's expected data structure.
+3. **Application Logic:** The application processes the request using its models and API functionality.
+4. **Database Interaction:** SQLAlchemy handles communication between the application and its SQLite database.
+5. **Response:** FastAPI returns an appropriate HTTP response containing the requested information or the result of the operation.
+
+### Core Application Components
+
+| Component | File | Responsibility |
+|---|---|---|
+| Main application | `app/main.py` | Initializes FastAPI and defines application routes. |
+| Database | `app/database.py` | Configures the database connection and SQLAlchemy sessions. |
+| Models | `app/models.py` | Defines the database structure for application data. |
+| Schemas | `app/schemas.py` | Defines and validates data structures used by the API. |
+
+### Application Interfaces
+
+The application provides several ways to interact with it:
+
+- **Dashboard:** The main application interface.
+- **Health Check:** The `/health` endpoint provides a way to check application availability.
+- **API Documentation:** The `/docs` endpoint provides interactive API documentation through Swagger UI.
+
+The application uses SQLite for data storage and SQLAlchemy for database operations. Its database location is configurable through the `DATABASE_URL` environment variable, allowing the application to use different database configurations.
 
 ## Technology Stack
 
@@ -24,6 +55,7 @@ The project was developed to demonstrate how an application can be built, tested
 | FastAPI | Web application and API framework |
 | SQLAlchemy | Database interaction |
 | SQLite | Application database |
+| Pydantic | Data validation |
 | Pytest | Automated testing |
 | Docker | Application containerization |
 | Docker Hub | Container image registry |
@@ -187,7 +219,7 @@ cloud-security-dashboard/
 Clone the repository:
 
 ```bash
-git clone https://github.com/cody95dunford/cloud-security-dashboard.git
+git clone https://github.com/YOUR_GITHUB_USERNAME/cloud-security-dashboard.git
 cd cloud-security-dashboard
 ```
 
