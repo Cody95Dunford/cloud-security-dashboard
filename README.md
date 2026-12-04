@@ -155,6 +155,39 @@ Additional infrastructure security configurations include:
 - S3 bucket versioning.
 - S3 public access blocking.
 
+## Branch Protection and Development Workflow
+
+To help maintain code quality and protect the stability of the application, the repository uses a separate development branch and a protected `main` branch strategy.
+
+### Branch Structure
+
+- **`main`** – The primary branch containing the stable, reviewed version of the project.
+- **`testing-env`** – A development branch used to test changes and new features before they are merged into `main`.
+
+### Branch Protection
+
+The `main` branch is intended to be protected with the following security controls:
+
+- **Pull requests required:** Changes must be submitted through a pull request instead of being pushed directly to `main`.
+- **Automated status checks:** The automated test job must pass before a pull request can be merged.
+- **Conversation resolution:** Review conversations must be resolved before merging.
+- **Linear history:** Merge commits are restricted to maintain a clean and traceable commit history.
+- **Force pushes and branch deletion:** These actions are restricted to help prevent accidental loss or rewriting of project history.
+
+### Development Workflow
+
+The development process follows these steps:
+
+1. Create or make changes on the `testing-env` branch.
+2. Commit and push changes to GitHub.
+3. Open a pull request targeting `main`.
+4. Allow the GitHub Actions build pipeline to run automated tests.
+5. Verify that all required checks pass.
+6. Merge the pull request into `main`.
+7. The build pipeline publishes the updated Docker image.
+
+This workflow helps prevent untested changes from reaching the primary branch and demonstrates the use of version control security, automated testing, and CI/CD practices.
+
 ## Security Considerations
 
 Security was considered throughout the development and deployment process.
